@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Form</title>
+  <link rel="stylesheet" href="contact.css" />
+</head>
+<body>
+  <form class="contact-form" id="contactForm" novalidate>
+    <h2>Contact Us</h2>
+    <label for="name"><strong>Name</strong> </label>
+    <input type="text" id="name" name="name" placeholder="Your full name" required />
+    <div class="error" id="nameError">Please enter your name.</div>
+
+    <label for="email"><strong>Email ID</strong> </label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required />
+    <div class="error" id="emailError">Please enter a valid email.</div>
+
+    <label for="phone"><strong>Contact Number</strong></label>
+    <input type="tel" id="phone" name="phone" placeholder="e.g. +91 12345 67890" pattern="[+\d\s]{7,15}" required />
+    <div class="error" id="phoneError">Please enter a valid contact number.</div>
+
+    <label for="query"><strong>Query</strong></label>
+    <textarea id="query" name="query" placeholder="Your message here..." required></textarea>
+    <div class="error" id="queryError">Please enter your query.</div>
+
+    <button type="submit" class = "button">Submit</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Clear previous errors
+      document.querySelectorAll('.error').forEach(e => e.style.display = 'none');
+
+      let valid = true;
+
+      // Name validation
+      const name = form.name.value.trim();
+      if (!name) {
+        document.getElementById('nameError').style.display = 'block';
+        valid = false;
+      }
+
+      // Email validation
+      const email = form.email.value.trim();
+      const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+      if (!email || !emailPattern.test(email)) {
+        document.getElementById('emailError').style.display = 'block';
+        valid = false;
+      }
+
+      // Phone validation
+      const phone = form.phone.value.trim();
+      const phonePattern = /^[+\d\s]{7,15}$/;
+      if (!phone || !phonePattern.test(phone)) {
+        document.getElementById('phoneError').style.display = 'block';
+        valid = false;
+      }
+
+      // Query validation
+      const query = form.query.value.trim();
+      if (!query) {
+        document.getElementById('queryError').style.display = 'block';
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Form submitted successfully!');
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>

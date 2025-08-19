@@ -1,0 +1,451 @@
+/* ====== Global Styles ====== */
+body {
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  background: #fafafa;
+  color: #333;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  color: #222;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ====== Header ====== */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 10000; /* High to keep above other elements */
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+}
+
+/* Brand logo and text */
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+}
+.brand-logo {
+  height: 40px;
+  margin-right: 10px;
+}
+
+/* ====== Navbar ====== */
+.nav {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Hamburger toggle button - hidden on desktop */
+.nav-toggle {
+  display: none; /* show on mobile */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10001;
+}
+
+.nav-toggle .bar {
+  width: 100%;
+  height: 3px;
+  background: #FF6600; /* Orange bars */
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* Navigation list */
+.nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2rem; /* desktop spacing */
+}
+
+/* Position relative for dropdown */
+.nav-list li {
+  position: relative;
+}
+
+/* Nav links */
+.nav-list a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.nav-list a:hover {
+  color: #FF6600;
+}
+
+/* Accent button (like login) */
+.btn.btn-accent {
+  background: #FF6600;
+  color: #fff !important;
+  padding: 0.45rem 1rem;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+.btn.btn-accent:hover {
+  background: #e05500;
+}
+
+/* ====== Submenu ====== */
+.has-sub {
+  position: relative;
+}
+.sub-toggle {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  color: #333;
+  font-weight: 500;
+}
+.sub-menu {
+  display: none;
+  position: absolute;
+  top: 2.2rem;
+  left: 0;
+  background: #fff;
+  list-style: none;
+  padding: 0.5rem 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  min-width: 180px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+  z-index: 10;
+}
+.sub-menu li {
+  padding: 0;
+}
+.sub-menu a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #333;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.sub-menu a:hover {
+  background: #f5f5f5;
+  color: #FF6600;
+}
+.has-sub.open .sub-menu {
+  display: block;
+}
+
+/* ====== Founder Section ====== */
+.founder-section {
+  margin-top: 2rem;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.founder-content {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.founder-photo {
+  width: 180px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ====== Footer ====== */
+.site-footer {
+  background: #fdf6ef;
+  color: #333;
+  padding: 2rem 1rem 1rem;
+  margin-top: 2rem;
+  font-size: 15px;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.footer-logo {
+  width: 130px;
+  margin-bottom: 1rem;
+}
+
+.social-icons {
+  display: flex;
+  gap: 0.8rem;
+}
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffe0b2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+}
+.social-icons a:hover {
+  background: #FF6600;
+}
+.social-icons img {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-col h4 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #333;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-col ul li {
+  margin-bottom: 0.6rem;
+}
+.footer-col ul li a {
+  text-decoration: none;
+  color: #FF6600;
+  transition: color 0.3s ease;
+}
+.footer-col ul li a:hover {
+  color: #e65c00;
+}
+.footer-col p {
+  margin: 0.5rem 0;
+}
+.footer-col a {
+  color: #FF6600;
+}
+.footer-col a:hover {
+  color: #e65c00;
+}
+
+/* Footer bottom */
+.footer-bottom {
+  text-align: center;
+  padding-top: 1.2rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid #ddd;
+  font-size: 14px;
+  color: #666;
+}
+
+/* ======= Responsive Styles ======= */
+@media (max-width: 768px) {
+  /* Navbar - mobile toggle button */
+  .nav-toggle {
+    display: flex;
+    z-index: 10001; /* above menu */
+  }
+
+  /* Mobile nav menu styles */
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    background: #fff;
+    position: fixed;
+    top: 60px;
+    right: 0;
+    width: 340px;
+    height: 50%;
+    padding: 1rem 1.2rem;
+    border-left: 1px solid #ddd;
+    box-shadow: -2px 0 14px rgba(0,0,0,0.1);
+    gap: 1.2rem;
+    display: none;
+    overflow-y: auto;
+    z-index: 9999;
+    transition: transform 0.3s ease;
+    transform: translateX(100%);
+  }
+
+  /* Show nav menu when toggled */
+  .nav-list.show {
+    display: flex;
+    transform: translateX(0);
+  }
+
+  /* Submenu on mobile: show within nav flow */
+  .sub-menu {
+    position: static;
+    border: none;
+    box-shadow: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .has-sub.open .sub-menu {
+    max-height: 400px; /* sufficient height */
+    padding-top: 0.5rem;
+  }
+
+  /* Nav links */
+  .nav-list a {
+    font-size: 1.1rem;
+    padding: 0.8rem 0;
+  }
+
+  /* Founder content stacks vertically */
+  .founder-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .founder-photo {
+    width: 150px;
+  }
+}
+
+/* WhatsApp floating pill */
+.wa-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FF6600;
+  color: #FFF;
+  border-radius: 999px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+  z-index: 55;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wa-float:hover {
+  background: #F39C12;
+}
+.wa-ic {
+  width: 22px;
+  height: 22px;
+  background: url('whatsuplogo.gif') center/contain no-repeat;
+  display: inline-block;
+}
+.wa-text {
+  font-weight: 600;
+}
+/* Chatbot floating button */
+.chatbot-float {
+  position: fixed;
+  right: 16px;
+  bottom: 70px;
+  background: #ffd86b;
+  color: #27293D;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chatbot-ic {
+  width: 22px;
+  height: 22px;
+  background: url('icons/chatbot.svg') center/contain no-repeat;
+  display: inline-block;
+}
+.chatbot-text {
+  font-weight: 600;
+}
+/* .soc-ig::before {
+  background-image: url('Instagram.png');
+}
+.soc-li::before {
+  background-image: url('https://img.icons8.com/?size=100&id=446&format=png&color=000000');
+} */
+.chatbot-popup {
+  display: none;
+  position: fixed;
+  bottom: 70px;
+  right: 70px;
+  width: 350px;
+  height: 450px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  z-index: 10000;
+}
+.chatbot-popup iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.chatbot-popup.active {
+  display: block;
+}
+
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.soc {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFD86B;
+  display: inline-block;
+  position: relative;
+  opacity: 0.93;
+}
+.soc:hover {
+  opacity: 1;
+  background: #FF6600;
+}
+.soc-ig::before,
+.soc-li::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.soc-ig::before {
+  background-image: url('Instagram.png');
+}
+.soc-li::before {
+  background-image: url('https://img.icons8.com/?size=100&id=446&format=png&color=000000');
+}
